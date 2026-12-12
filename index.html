@@ -1,0 +1,298 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spock & Nina • Controle de Compras Pet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        spock: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        nina: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Modal de Confirmação Personalizado -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 transform transition-all">
+            <div class="flex items-center gap-3 text-amber-600 mb-3">
+                <div class="p-2 bg-amber-100 rounded-full">
+                    <i class="ph-bold ph-warning text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800" id="modal-title">Confirmar ação</h3>
+            </div>
+            <p class="text-slate-600 text-sm mb-6" id="modal-message">Tem certeza que deseja continuar?</p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">Cancelar</button>
+                <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 text-white hover:bg-red-700 shadow-sm transition-colors">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md">
+                    <i class="ph-fill ph-paw-print text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-slate-800 leading-tight">Spock & Nina</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Controle de Ração & Cuidados</p>
+                </div>
+            </div>
+
+            <!-- Botões de Backup (Exportar / Importar) -->
+            <div class="flex items-center gap-2">
+                <button onclick="exportBackup()" title="Exportar dados em JSON" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                    <i class="ph-bold ph-download-simple text-base"></i>
+                    <span class="hidden sm:inline">Backup</span>
+                </button>
+                <label title="Restaurar backup JSON" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                    <i class="ph-bold ph-upload-simple text-base"></i>
+                    <span class="hidden sm:inline">Restaurar</span>
+                    <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- Seção 1: Cards de Perfil dos Pets -->
+        <section aria-label="Perfis dos Pets" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Card Spock -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-spock-50 rounded-bl-full -z-0 opacity-70"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-spock-100 text-spock-600 flex items-center justify-center text-3xl shadow-inner shrink-0">
+                                🐶
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="text-xl font-bold text-slate-800">Spock</h2>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-spock-100 text-spock-700">Shih-tzu</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-0.5 flex items-center gap-1.5">
+                                    <i class="ph ph-cake text-spock-500"></i>
+                                    <span id="spock-age">Calculando idade...</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações Específicas do Spock -->
+                    <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
+                        <!-- Configuração de Consumo Diário Spock -->
+                        <div class="bg-spock-50/70 p-3.5 rounded-xl border border-spock-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph-bold ph-scales text-spock-600 text-base"></i>
+                                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Consumo Diário</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="spock-daily-grams" min="10" max="1000" step="5" value="100"
+                                        onchange="updateDailyConsumption('Spock', this.value)"
+                                        class="w-20 px-2.5 py-1 bg-white border border-spock-200 rounded-lg text-right text-sm font-bold text-spock-700 focus:outline-none focus:ring-2 focus:ring-spock-500">
+                                    <span class="text-xs font-semibold text-slate-600">g/dia</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                Guia Shih-tzu (~5–7 kg): <strong>85g a 115g/dia</strong> (Premier Dermacare Raças Pequenas).
+                            </p>
+                            <!-- Sugestão de Consumo Real (quando houver >= 2 compras) -->
+                            <div id="spock-real-consumption-box" class="hidden mt-2.5 pt-2 border-t border-spock-200/60 flex items-center justify-between gap-2 text-xs">
+                                <span class="text-spock-800">
+                                    <i class="ph-fill ph-sparkle text-spock-500 mr-1"></i>Consumo real: <strong id="spock-real-grams">--</strong> g/dia
+                                </span>
+                                <button type="button" onclick="applyRealConsumption('Spock')" class="px-2 py-1 rounded-md bg-spock-600 hover:bg-spock-700 text-white font-semibold text-[11px] transition-colors shrink-0">
+                                    Aplicar média
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Status Ração e Previsão de Término Spock -->
+                        <div id="spock-food-box" class="text-sm bg-slate-50 p-3.5 rounded-xl border border-transparent transition-colors">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div id="spock-food-bag-preview" class="shrink-0"></div>
+                                    <div>
+                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded mb-0.5">Sabor Salmão</span>
+                                        <p class="font-semibold text-slate-800 leading-snug">PremieR Ambientes Internos Dermacare</p>
+                                        <p class="text-[11px] text-slate-500">Cães Adultos Porte Pequeno</p>
+                                        <p class="text-xs text-slate-600 font-medium mt-1" id="spock-last-food">Nenhuma compra registrada</p>
+                                    </div>
+                                </div>
+                                <span id="spock-food-badge" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-2xs shrink-0"></span>
+                            </div>
+                            <!-- Previsão e Barra de Progresso -->
+                            <div id="spock-food-forecast" class="hidden mt-3 pt-2.5 border-t border-slate-200/70">
+                                <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <span class="text-slate-600" id="spock-food-end-date">Acaba em --/--/----</span>
+                                    <span class="font-bold" id="spock-food-remaining-badge">-- dias</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div id="spock-food-progress" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Antipulgas Simparic -->
+                        <div id="spock-simparic-box" class="flex items-start justify-between text-sm bg-slate-50 p-3 rounded-xl border border-transparent transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <div id="spock-simparic-icon" class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                                    <i class="ph-fill ph-shield-check text-base"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-slate-700">Antipulgas Simparic</p>
+                                    <p class="text-xs text-slate-500" id="spock-last-simparic">Nenhum registro encontrado</p>
+                                </div>
+                            </div>
+                            <span id="spock-simparic-status" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-600">Sem dados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Nina -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-nina-50 rounded-bl-full -z-0 opacity-70"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-nina-100 text-nina-600 flex items-center justify-center text-3xl shadow-inner shrink-0">
+                                🐱
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="text-xl font-bold text-slate-800">Nina</h2>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nina-100 text-nina-700">Gata</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-0.5 flex items-center gap-1.5">
+                                    <i class="ph ph-cake text-nina-500"></i>
+                                    <span id="nina-age">Calculando idade...</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações Específicas da Nina -->
+                    <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
+                        <!-- Configuração de Consumo Diário Nina -->
+                        <div class="bg-nina-50/70 p-3.5 rounded-xl border border-nina-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph-bold ph-scales text-nina-600 text-base"></i>
+                                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Consumo Diário</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="nina-daily-grams" min="10" max="500" step="5" value="50"
+                                        onchange="updateDailyConsumption('Nina', this.value)"
+                                        class="w-20 px-2.5 py-1 bg-white border border-nina-200 rounded-lg text-right text-sm font-bold text-nina-700 focus:outline-none focus:ring-2 focus:ring-nina-500">
+                                    <span class="text-xs font-semibold text-slate-600">g/dia</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                Guia Gata Sênior (~3,5–4,5 kg): <strong>40g a 60g/dia</strong> (Premier Ambientes Internos +12).
+                            </p>
+                            <!-- Sugestão de Consumo Real (quando houver >= 2 compras) -->
+                            <div id="nina-real-consumption-box" class="hidden mt-2.5 pt-2 border-t border-nina-200/60 flex items-center justify-between gap-2 text-xs">
+                                <span class="text-nina-800">
+                                    <i class="ph-fill ph-sparkle text-nina-500 mr-1"></i>Consumo real: <strong id="nina-real-grams">--</strong> g/dia
+                                </span>
+                                <button type="button" onclick="applyRealConsumption('Nina')" class="px-2 py-1 rounded-md bg-nina-600 hover:bg-nina-700 text-white font-semibold text-[11px] transition-colors shrink-0">
+                                    Aplicar média
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Status Ração e Previsão de Término Nina -->
+                        <div id="nina-food-box" class="text-sm bg-slate-50 p-3.5 rounded-xl border border-transparent transition-colors">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div id="nina-food-bag-preview" class="shrink-0"></div>
+                                    <div>
+                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-lime-800 bg-lime-100 px-1.5 py-0.5 rounded mb-0.5">Sabor Frango</span>
+                                        <p class="font-semibold text-slate-800 leading-snug">PremieR Gatos Castrados +12 anos</p>
+                                        <p class="text-[11px] text-slate-500">Ambientes Internos</p>
+                                        <p class="text-xs text-slate-600 font-medium mt-1" id="nina-last-food">Nenhuma compra registrada</p>
+                                    </div>
+                                </div>
+                                <span id="nina-food-badge" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-lime-700 text-white shadow-2xs shrink-0"></span>
+                            </div>
+                            <!-- Previsão e Barra de Progresso -->
+                            <div id="nina-food-forecast" class="hidden mt-3 pt-2.5 border-t border-slate-200/70">
+                                <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <span class="text-slate-600" id="nina-food-end-date">Acaba em --/--/----</span>
+                                    <span class="font-bold" id="nina-food-remaining-badge">-- dias</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div id="nina-food-progress" class="h-full bg-purple-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nota informativa sobre antipulgas -->
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400 bg-slate-50/60 p-3 rounded-xl border border-dashed border-slate-200">
+                            <i class="ph ph-info text-base text-slate-400"></i>
+                            <span>Nina não utiliza antipulgas regularmente.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Seção 1.5: Painel de Duração Estimada dos Pacotes -->
+        <section aria-label="Duração Estimada dos Pacotes" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-amber-50 text-amber-600 rounded-xl">
+                        <i class="ph-bold ph-hourglass-medium text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Rendimento & Duração dos Pacotes</h3>
+                        <p class="text-xs text-slate-500">Cálculo em tempo real baseado no consumo diário configurado acima e nos últimos preços pagos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 ga
