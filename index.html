@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spock & Nina • Controle de Compras Pet</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonte Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Ícones Phosphor -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script>
         tailwind.config = {
@@ -40,10 +37,8 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Notificação Toast Flutuante -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Modal de Confirmação Personalizado -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 transform transition-all">
             <div class="flex items-center gap-3 text-amber-600 mb-3">
@@ -60,7 +55,6 @@
         </div>
     </div>
 
-    <!-- Cabeçalho -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -73,7 +67,6 @@
                 </div>
             </div>
 
-            <!-- Botões de Backup (Exportar / Importar) -->
             <div class="flex items-center gap-2">
                 <button onclick="exportBackup()" title="Exportar dados em JSON" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
                     <i class="ph-bold ph-download-simple text-base"></i>
@@ -88,16 +81,14 @@
         </div>
     </header>
 
-    <!-- Conteúdo Principal -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
 
-        <!-- Seção 1: Cards de Perfil dos Pets -->
         <section aria-label="Perfis dos Pets" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             <!-- Card Spock -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden flex flex-col justify-between">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-spock-50 rounded-bl-full -z-0 opacity-70"></div>
-                
+
                 <div class="relative z-10">
                     <div class="flex items-start justify-between gap-4 mb-4">
                         <div class="flex items-center gap-3.5">
@@ -117,9 +108,7 @@
                         </div>
                     </div>
 
-                    <!-- Informações Específicas do Spock -->
                     <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
-                        <!-- Configuração de Consumo Diário Spock -->
                         <div class="bg-spock-50/70 p-3.5 rounded-xl border border-spock-100">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
@@ -136,7 +125,6 @@
                             <p class="text-[11px] text-slate-500 mt-1">
                                 Guia Shih-tzu (~5–7 kg): <strong>85g a 115g/dia</strong> (Premier Dermacare Raças Pequenas).
                             </p>
-                            <!-- Sugestão de Consumo Real (quando houver >= 2 compras) -->
                             <div id="spock-real-consumption-box" class="hidden mt-2.5 pt-2 border-t border-spock-200/60 flex items-center justify-between gap-2 text-xs">
                                 <span class="text-spock-800">
                                     <i class="ph-fill ph-sparkle text-spock-500 mr-1"></i>Consumo real: <strong id="spock-real-grams">--</strong> g/dia
@@ -147,7 +135,6 @@
                             </div>
                         </div>
 
-                        <!-- Status Ração e Previsão de Término Spock -->
                         <div id="spock-food-box" class="text-sm bg-slate-50 p-3.5 rounded-xl border border-transparent transition-colors">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-center gap-3">
@@ -161,7 +148,6 @@
                                 </div>
                                 <span id="spock-food-badge" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-2xs shrink-0"></span>
                             </div>
-                            <!-- Previsão e Barra de Progresso -->
                             <div id="spock-food-forecast" class="hidden mt-3 pt-2.5 border-t border-slate-200/70">
                                 <div class="flex items-center justify-between text-xs mb-1.5">
                                     <span class="text-slate-600" id="spock-food-end-date">Acaba em --/--/----</span>
@@ -173,7 +159,6 @@
                             </div>
                         </div>
 
-                        <!-- Status Antipulgas Simparic -->
                         <div id="spock-simparic-box" class="flex items-start justify-between text-sm bg-slate-50 p-3 rounded-xl border border-transparent transition-colors">
                             <div class="flex items-center gap-2.5">
                                 <div id="spock-simparic-icon" class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
@@ -193,7 +178,7 @@
             <!-- Card Nina -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden flex flex-col justify-between">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-nina-50 rounded-bl-full -z-0 opacity-70"></div>
-                
+
                 <div class="relative z-10">
                     <div class="flex items-start justify-between gap-4 mb-4">
                         <div class="flex items-center gap-3.5">
@@ -213,9 +198,7 @@
                         </div>
                     </div>
 
-                    <!-- Informações Específicas da Nina -->
                     <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
-                        <!-- Configuração de Consumo Diário Nina -->
                         <div class="bg-nina-50/70 p-3.5 rounded-xl border border-nina-100">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
@@ -232,7 +215,6 @@
                             <p class="text-[11px] text-slate-500 mt-1">
                                 Guia Gata Sênior (~3,5–4,5 kg): <strong>40g a 60g/dia</strong> (Premier Ambientes Internos +12).
                             </p>
-                            <!-- Sugestão de Consumo Real (quando houver >= 2 compras) -->
                             <div id="nina-real-consumption-box" class="hidden mt-2.5 pt-2 border-t border-nina-200/60 flex items-center justify-between gap-2 text-xs">
                                 <span class="text-nina-800">
                                     <i class="ph-fill ph-sparkle text-nina-500 mr-1"></i>Consumo real: <strong id="nina-real-grams">--</strong> g/dia
@@ -243,7 +225,6 @@
                             </div>
                         </div>
 
-                        <!-- Status Ração e Previsão de Término Nina -->
                         <div id="nina-food-box" class="text-sm bg-slate-50 p-3.5 rounded-xl border border-transparent transition-colors">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-center gap-3">
@@ -257,7 +238,6 @@
                                 </div>
                                 <span id="nina-food-badge" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-lime-700 text-white shadow-2xs shrink-0"></span>
                             </div>
-                            <!-- Previsão e Barra de Progresso -->
                             <div id="nina-food-forecast" class="hidden mt-3 pt-2.5 border-t border-slate-200/70">
                                 <div class="flex items-center justify-between text-xs mb-1.5">
                                     <span class="text-slate-600" id="nina-food-end-date">Acaba em --/--/----</span>
@@ -269,7 +249,6 @@
                             </div>
                         </div>
 
-                        <!-- Nota informativa sobre antipulgas -->
                         <div class="flex items-center gap-2.5 text-xs text-slate-400 bg-slate-50/60 p-3 rounded-xl border border-dashed border-slate-200">
                             <i class="ph ph-info text-base text-slate-400"></i>
                             <span>Nina não utiliza antipulgas regularmente.</span>
@@ -280,7 +259,7 @@
 
         </section>
 
-        <!-- Seção 1.5: Painel de Duração Estimada dos Pacotes -->
+        <!-- Painel de Duração Estimada dos Pacotes -->
         <section aria-label="Duração Estimada dos Pacotes" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
@@ -295,7 +274,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
-                <!-- Rendimento Spock -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
@@ -303,12 +281,9 @@
                         </span>
                         <span class="text-[11px] font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200/60">Dermacare Salmão</span>
                     </div>
-                    <div id="spock-packages-table" class="grid grid-cols-3 gap-2.5">
-                        <!-- Preenchido via JS -->
-                    </div>
+                    <div id="spock-packages-table" class="grid grid-cols-3 gap-2.5"></div>
                 </div>
 
-                <!-- Rendimento Nina -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
@@ -316,17 +291,14 @@
                         </span>
                         <span class="text-[11px] font-medium text-lime-800 bg-lime-50 px-2 py-0.5 rounded-md border border-lime-200/60">Castrados +12 Frango</span>
                     </div>
-                    <div id="nina-packages-table" class="grid grid-cols-2 gap-2.5">
-                        <!-- Preenchido via JS -->
-                    </div>
+                    <div id="nina-packages-table" class="grid grid-cols-2 gap-2.5"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Seção 2: Grid Principal (Formulário + Histórico) -->
+        <!-- Formulário e Histórico -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Formulário de Novo Registro (Coluna Esquerda - 5 cols) -->
+
             <section class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
                 <div class="flex items-center gap-2.5 mb-5">
                     <div class="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
@@ -336,7 +308,6 @@
                 </div>
 
                 <form id="purchase-form" class="space-y-4">
-                    <!-- Seleção do Pet -->
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Para qual pet?</label>
                         <div class="grid grid-cols-2 gap-3">
@@ -357,7 +328,6 @@
                         </div>
                     </div>
 
-                    <!-- Tipo de Item -->
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">O que foi comprado?</label>
                         <div class="grid grid-cols-2 gap-3" id="category-selector">
@@ -378,7 +348,6 @@
                         </div>
                     </div>
 
-                    <!-- Opções Dinâmicas: Tamanho do Pacote de Ração -->
                     <div id="food-options-container" class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-3">
                         <div class="flex items-center gap-3 pb-2.5 border-b border-slate-200/70">
                             <div id="form-bag-showcase" class="shrink-0"></div>
@@ -393,19 +362,44 @@
                                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Selecione o tamanho do pacote</span>
                                 <span class="text-[10px] text-slate-400">Escala proporcional</span>
                             </div>
-                            <div id="package-sizes-container" class="grid grid-cols-3 gap-2.5 pt-1">
-                                <!-- Preenchido via JS -->
-                            </div>
+                            <div id="package-sizes-container" class="grid grid-cols-3 gap-2.5 pt-1"></div>
                         </div>
                     </div>
 
-                    <!-- Observações / Loja -->
+                    <div id="simparic-options-container" class="hidden bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/70 space-y-3">
+                        <label class="block text-xs font-bold text-emerald-900">Duração da proteção Simparic</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="simparicDuration" value="35" class="peer sr-only" checked>
+                                <div class="p-2.5 rounded-xl border-2 border-emerald-200 bg-white peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center text-xs font-bold text-slate-700">
+                                    35 dias (padrão)
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="simparicDuration" value="30" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-emerald-200 bg-white peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center text-xs font-bold text-slate-700">
+                                    30 dias (mensal)
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="purchase-date" class="block text-xs font-semibold text-slate-600 mb-1.5">Data da compra</label>
+                            <input type="date" id="purchase-date" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="purchase-price" class="block text-xs font-semibold text-slate-600 mb-1.5">Valor pago (R$)</label>
+                            <input type="number" id="purchase-price" step="0.01" min="0" placeholder="0,00" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        </div>
+                    </div>
+
                     <div>
                         <label for="purchase-notes" class="block text-xs font-semibold text-slate-600 mb-1.5">Loja ou Observações <span class="text-slate-400 font-normal">(opcional)</span></label>
                         <input type="text" id="purchase-notes" placeholder="Ex: Petz, Cobasi, promoção..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                     </div>
 
-                    <!-- Botão Salvar -->
                     <button type="submit" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2 mt-2">
                         <i class="ph-bold ph-check-circle text-lg"></i>
                         <span>Salvar Registro</span>
@@ -413,7 +407,6 @@
                 </form>
             </section>
 
-            <!-- Histórico de Compras (Coluna Direita - 7 cols) -->
             <section class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                     <div>
@@ -424,23 +417,19 @@
                         <p class="text-xs text-slate-500 mt-0.5">Acompanhe todos os gastos e datas anteriores</p>
                     </div>
 
-                    <!-- Totalizador -->
                     <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/70 flex items-center gap-3 self-start sm:self-auto">
                         <span class="text-xs font-medium text-slate-500">Total filtrado:</span>
                         <span id="filtered-total" class="text-base font-bold text-slate-800">R$ 0,00</span>
                     </div>
                 </div>
 
-                <!-- Barra de Filtros -->
                 <div class="flex flex-wrap items-center justify-between gap-3 py-4">
-                    <!-- Filtro por Pet -->
                     <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold">
                         <button type="button" onclick="setFilter('pet', 'Todos')" id="filter-pet-Todos" class="px-3 py-1.5 rounded-lg bg-white text-slate-800 shadow-xs transition-all">Todos</button>
                         <button type="button" onclick="setFilter('pet', 'Spock')" id="filter-pet-Spock" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-800 transition-all">🐶 Spock</button>
                         <button type="button" onclick="setFilter('pet', 'Nina')" id="filter-pet-Nina" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-800 transition-all">🐱 Nina</button>
                     </div>
 
-                    <!-- Filtro por Categoria -->
                     <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold">
                         <button type="button" onclick="setFilter('category', 'Todos')" id="filter-cat-Todos" class="px-3 py-1.5 rounded-lg bg-white text-slate-800 shadow-xs transition-all">Tudo</button>
                         <button type="button" onclick="setFilter('category', 'Ração')" id="filter-cat-Ração" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-800 transition-all">Ração</button>
@@ -448,10 +437,7 @@
                     </div>
                 </div>
 
-                <!-- Lista de Registros -->
-                <div id="history-list" class="space-y-3 mt-1 max-h-[540px] overflow-y-auto pr-1">
-                    <!-- Itens injetados via JS -->
-                </div>
+                <div id="history-list" class="space-y-3 mt-1 max-h-[540px] overflow-y-auto pr-1"></div>
             </section>
 
         </div>
@@ -464,13 +450,13 @@
     </footer>
 
     <script>
-        // ==========================================
-        // CONFIGURAÇÕES E DADOS DOS PETS
-        // ==========================================
+        const STORAGE_KEY = 'pet_purchases_spock_nina_v1';
+        const SETTINGS_KEY = 'pet_settings_spock_nina_v1';
+
         const PET_CONFIG = {
             Spock: {
                 species: 'Cão (Shih-tzu)',
-                birthDate: new Date(2020, 8, 17), // 17/09/2020 (Mês 8 = Setembro)
+                birthDate: new Date(2020, 8, 17),
                 isApproximateBirth: false,
                 foodName: 'PremieR Ambientes Internos Dermacare',
                 foodSubline: 'Cães Adultos Porte Pequeno • Sabor Salmão',
@@ -483,7 +469,7 @@
             },
             Nina: {
                 species: 'Gata',
-                birthDate: new Date(2015, 0, 1), // Janeiro de 2015
+                birthDate: new Date(2015, 0, 1),
                 isApproximateBirth: true,
                 foodName: 'PremieR Gatos Castrados +12 anos',
                 foodSubline: 'Ambientes Internos • Sabor Frango',
@@ -496,13 +482,17 @@
             }
         };
 
-        // ==========================================
-        // ILUSTRAÇÕES SVG DAS EMBALAGENS PREMIER
-        // ==========================================
+        let purchases = [];
+        let petSettings = {
+            Spock: { dailyGrams: PET_CONFIG.Spock.defaultDailyGrams },
+            Nina: { dailyGrams: PET_CONFIG.Nina.defaultDailyGrams }
+        };
+        let calculatedRealGrams = { Spock: null, Nina: null };
+        let filters = { pet: 'Todos', category: 'Todos' };
+
         function getPremierBagSVG(pet, sizeLabel = '', scale = 1, sizeClass = 'w-12 h-16') {
             const scaleStyle = scale !== 1 ? `style="transform: scale(${scale}); transform-origin: bottom center;"` : '';
             if (pet === 'Spock') {
-                // PremieR Ambientes Internos Dermacare - Salmão (Azul Royal + Faixa Vermelho-Magenta + Cão Porte Pequeno)
                 const weightText = sizeLabel || '12kg';
                 return `
                 <svg viewBox="0 0 110 150" class="${sizeClass} drop-shadow-sm select-none" ${scaleStyle} aria-label="Embalagem PremieR Dermacare Salmão ${weightText}">
@@ -518,163 +508,254 @@
                             <stop offset="100%" stop-color="#9e0e38"/>
                         </linearGradient>
                     </defs>
-                    <!-- Lateral 3D esquerda -->
                     <polygon points="10,12 18,8 18,142 10,136" fill="#042959"/>
                     <polygon points="10,95 18,93 18,142 10,136" fill="#820b2e"/>
-                    <!-- Corpo principal da embalagem -->
                     <rect x="18" y="8" width="82" height="134" rx="4" fill="url(#spockBagBlue)"/>
-                    <!-- Selo superior -->
                     <rect x="18" y="8" width="82" height="7" rx="2" fill="#136fd1" opacity="0.6"/>
-                    <!-- Super Premium & PremieRpet -->
                     <text x="24" y="21" fill="#ffffff" font-size="4.3" font-weight="700" font-family="Inter, sans-serif" opacity="0.85">SUPER PREMIUM</text>
                     <circle cx="88" cy="23" r="5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.8"/>
                     <text x="88" y="24.5" text-anchor="middle" fill="#ffffff" font-size="4" font-weight="800" font-family="Inter, sans-serif">110%</text>
                     <text x="59" y="31" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="700" font-family="Inter, sans-serif" opacity="0.9">PremieRpet</text>
-                    <!-- Logotipo PremieR -->
                     <text x="59" y="45" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">PremieR</text>
-                    <!-- Ambientes Internos -->
                     <text x="59" y="54" text-anchor="middle" fill="#dbeafe" font-size="5.6" font-weight="600" font-family="Inter, sans-serif" letter-spacing="0.4">AMBIENTES INTERNOS</text>
-                    <!-- Selo Ingredientes Naturais -->
                     <circle cx="86" cy="69" r="8" fill="#1e3a5f" stroke="#93c5fd" stroke-width="1"/>
                     <text x="86" y="70.5" text-anchor="middle" fill="#86efac" font-size="4.5" font-weight="700" font-family="Inter, sans-serif">naturais</text>
-                    <!-- Ilustração estilizada do Cão (Cavalier / Porte Pequeno branco e caramelo) -->
                     <g transform="translate(39, 58)">
-                        <!-- Orelhas caramelo onduladas -->
                         <ellipse cx="9" cy="18" rx="5.5" ry="11" fill="#9a3412" transform="rotate(10 9 18)"/>
                         <ellipse cx="31" cy="18" rx="5.5" ry="11" fill="#9a3412" transform="rotate(-10 31 18)"/>
-                        <!-- Corpo / Peito branco -->
                         <path d="M10,36 C10,26 30,26 30,36 Z" fill="#f8fafc"/>
                         <path d="M11,36 C11,29 16,28 17,36 Z" fill="#b45309"/>
                         <path d="M29,36 C29,29 24,28 23,36 Z" fill="#b45309"/>
-                        <!-- Cabeça -->
                         <circle cx="20" cy="16" r="9.5" fill="#b45309"/>
-                        <!-- Faixa branca central no focinho -->
                         <path d="M18,8 L22,8 L24,22 L16,22 Z" fill="#ffffff"/>
-                        <!-- Olhos e focinho -->
                         <circle cx="15.5" cy="14.5" r="1.5" fill="#1e293b"/>
                         <circle cx="24.5" cy="14.5" r="1.5" fill="#1e293b"/>
                         <ellipse cx="20" cy="18.5" rx="2.2" ry="1.5" fill="#0f172a"/>
                         <path d="M18.5,20.5 Q20,23 21.5,20.5" fill="#fb7185"/>
                     </g>
-                    <!-- Faixa Inferior Vermelho-Magenta Dermacare -->
                     <path d="M18,92 L100,88 L100,138 C100,140.5 98.5,142 96,142 L22,142 C19.5,142 18,140.5 18,138 Z" fill="url(#spockBagRed)"/>
-                    <!-- Tag branca DERMACARE -->
                     <rect x="21" y="88" width="38" height="7.5" rx="1.5" fill="#ffffff"/>
                     <text x="40" y="93.5" text-anchor="middle" fill="#b91243" font-size="4.8" font-weight="800" font-family="Inter, sans-serif">DERMACARE</text>
-                    <!-- Sabor Salmão + Tigela -->
                     <rect x="55" y="95" width="26" height="6" rx="1" fill="#9f1239"/>
                     <text x="68" y="99.3" text-anchor="middle" fill="#ffffff" font-size="4.3" font-weight="700" font-family="Inter, sans-serif">SALMÃO</text>
-                    <!-- Tigelinha de ração -->
                     <ellipse cx="89" cy="91" rx="6.5" ry="2.5" fill="#fb923c"/>
                     <path d="M82,91 L96,91 L97.5,96.5 L80.5,96.5 Z" fill="#e2e8f0"/>
-                    <!-- Texto Porte Pequeno Adultos -->
                     <text x="36" y="103" text-anchor="middle" fill="#ffffff" font-size="5.2" font-weight="800" font-family="Inter, sans-serif">PEQUENO</text>
                     <text x="36" y="110" text-anchor="middle" fill="#ffe4e6" font-size="4.8" font-weight="700" font-family="Inter, sans-serif">ADULTOS</text>
-                    <!-- Linha de benefícios -->
                     <line x1="23" y1="118" x2="95" y2="118" stroke="#ffffff" stroke-width="0.6" opacity="0.6"/>
                     <circle cx="31" cy="118" r="3" fill="#ffffff"/>
                     <circle cx="44" cy="118" r="3" fill="#ffffff"/>
                     <circle cx="57" cy="118" r="3" fill="#ffffff"/>
                     <circle cx="70" cy="118" r="3" fill="#ffffff"/>
                     <circle cx="83" cy="118" r="3" fill="#ffffff"/>
-                    <!-- Peso líquido na base -->
                     <text x="23" y="136" fill="#ffffff" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${weightText}</text>
                     <text x="95" y="135" text-anchor="end" fill="#fecdd3" font-size="3.8" font-weight="700" font-family="Inter, sans-serif">INGREDIENTES NATURAIS</text>
                 </svg>`;
-            } else {
-                // PremieR Gatos Castrados +12 anos Ambientes Internos - Frango (Azul Royal + Faixa Verde + Gato Laranja)
-                const weightText = sizeLabel || '1,5kg';
-                return `
-                <svg viewBox="0 0 110 150" class="${sizeClass} drop-shadow-sm select-none" ${scaleStyle} aria-label="Embalagem PremieR Gatos Castrados +12 Frango ${weightText}">
-                    <defs>
-                        <linearGradient id="ninaBagBlue" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#0b62bd"/>
-                            <stop offset="60%" stop-color="#074a96"/>
-                            <stop offset="100%" stop-color="#04336b"/>
-                        </linearGradient>
-                        <linearGradient id="ninaBagGreen" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#5d8c2a"/>
-                            <stop offset="50%" stop-color="#74a836"/>
-                            <stop offset="100%" stop-color="#558024"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Lateral 3D esquerda -->
-                    <polygon points="10,12 18,8 18,142 10,136" fill="#042959"/>
-                    <!-- Corpo principal azul -->
-                    <rect x="18" y="8" width="82" height="134" rx="4" fill="url(#ninaBagBlue)"/>
-                    <!-- Topo prateado / abre e fecha -->
-                    <rect x="18" y="8" width="82" height="5" rx="2" fill="#cbd5e1"/>
-                    <line x1="22" y1="17" x2="96" y2="17" stroke="#93c5fd" stroke-width="0.7" stroke-dasharray="2,1.5"/>
-                    <!-- Super Premium & PremieRpet -->
-                    <text x="23" y="25" fill="#ffffff" font-size="4.2" font-weight="700" font-family="Inter, sans-serif" opacity="0.85">Super Premium</text>
-                    <circle cx="88" cy="25" r="5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.8"/>
-                    <text x="88" y="26.5" text-anchor="middle" fill="#ffffff" font-size="4" font-weight="800" font-family="Inter, sans-serif">110%</text>
-                    <text x="59" y="33" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="700" font-family="Inter, sans-serif" opacity="0.9">PremieRpet</text>
-                    <!-- Logotipo PremieR -->
-                    <text x="59" y="47" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">PremieR</text>
-                    <!-- Gatos -->
-                    <text x="59" y="59" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Gatos</text>
-                    <!-- Selo Ingredientes Naturais -->
-                    <circle cx="86" cy="63" r="7.5" fill="#1e3a5f" stroke="#93c5fd" stroke-width="1"/>
-                    <text x="86" y="64.5" text-anchor="middle" fill="#bef264" font-size="4.3" font-weight="700" font-family="Inter, sans-serif">naturais</text>
-                    <!-- Faixa Verde-Oliva Central -->
-                    <path d="M22,74 L96,71 L96,104 L22,107 Z" rx="3" fill="url(#ninaBagGreen)"/>
-                    <!-- Textos da Faixa Verde: CASTRADOS Acima de 12 anos / SABOR FRANGO -->
-                    <text x="36" y="84" text-anchor="middle" fill="#ffffff" font-size="4.8" font-weight="800" font-family="Inter, sans-serif">CASTRADOS</text>
-                    <text x="36" y="90" text-anchor="middle" fill="#ecfccb" font-size="4.3" font-weight="600" font-family="Inter, sans-serif">Acima de</text>
-                    <text x="36" y="95.5" text-anchor="middle" fill="#ffffff" font-size="4.8" font-weight="800" font-family="Inter, sans-serif">12 anos</text>
-                    <text x="82" y="82" text-anchor="middle" fill="#ffffff" font-size="4.6" font-weight="800" font-family="Inter, sans-serif">SABOR</text>
-                    <text x="82" y="88" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="800" font-family="Inter, sans-serif">FRANGO</text>
-                    <!-- Ilustração estilizada do Gato Laranja / Ruivo sentado -->
-                    <g transform="translate(42, 61)">
-                        <!-- Orelhas pontudas -->
-                        <polygon points="10,12 12,2 16,10" fill="#b45309"/>
-                        <polygon points="24,10 28,2 30,12" fill="#b45309"/>
-                        <!-- Corpo peludo -->
-                        <path d="M11,43 C11,26 29,26 29,43 Z" fill="#c2410c"/>
-                        <path d="M15,43 C15,30 25,30 25,43 Z" fill="#ea580c"/>
-                        <!-- Cabeça -->
-                        <ellipse cx="20" cy="16" rx="8.5" ry="7.5" fill="#d97706"/>
-                        <!-- Olhos verdes -->
-                        <ellipse cx="16.5" cy="15" rx="1.6" ry="1.3" fill="#bef264"/>
-                        <ellipse cx="23.5" cy="15" rx="1.6" ry="1.3" fill="#bef264"/>
-                        <circle cx="16.5" cy="15" r="0.7" fill="#0f172a"/>
-                        <circle cx="23.5" cy="15" r="0.7" fill="#0f172a"/>
-                        <!-- Focinho -->
-                        <polygon points="19,17.5 21,17.5 20,19" fill="#fda4af"/>
-                    </g>
-                    <!-- Cubos de frango no canto direito da faixa -->
-                    <rect x="78" y="96" width="6" height="5" rx="1" fill="#fda4af"/>
-                    <rect x="85" y="98" width="6.5" height="5" rx="1" fill="#fecdd3"/>
-                    <rect x="82" y="102" width="6" height="4.5" rx="1" fill="#fb7185"/>
-                    <!-- Ambientes Internos -->
-                    <text x="64" y="114" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="700" font-family="Inter, sans-serif">AMBIENTES INTERNOS</text>
-                    <!-- Ícones de benefícios -->
-                    <circle cx="30" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
-                    <circle cx="42" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
-                    <circle cx="54" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
-                    <circle cx="66" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
-                    <circle cx="78" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
-                    <!-- Peso líquido na base -->
-                    <text x="23" y="137" fill="#ffffff" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${weightText}</text>
-                    <text x="64" y="136" text-anchor="middle" fill="#a3e635" font-size="4" font-weight="800" font-family="Inter, sans-serif">INGREDIENTES NATURAIS</text>
-                    <!-- Selo Transgênico T -->
-                    <polygon points="91,130 96,138 86,138" fill="#facc15"/>
-                    <text x="91" y="137" text-anchor="middle" fill="#0f172a" font-size="4.8" font-weight="900" font-family="Inter, sans-serif">T</text>
-                </svg>`;
             }
+            const weightText = sizeLabel || '1,5kg';
+            return `
+            <svg viewBox="0 0 110 150" class="${sizeClass} drop-shadow-sm select-none" ${scaleStyle} aria-label="Embalagem PremieR Gatos Castrados +12 Frango ${weightText}">
+                <defs>
+                    <linearGradient id="ninaBagBlue" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b62bd"/>
+                        <stop offset="60%" stop-color="#074a96"/>
+                        <stop offset="100%" stop-color="#04336b"/>
+                    </linearGradient>
+                    <linearGradient id="ninaBagGreen" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#5d8c2a"/>
+                        <stop offset="50%" stop-color="#74a836"/>
+                        <stop offset="100%" stop-color="#558024"/>
+                    </linearGradient>
+                </defs>
+                <polygon points="10,12 18,8 18,142 10,136" fill="#042959"/>
+                <rect x="18" y="8" width="82" height="134" rx="4" fill="url(#ninaBagBlue)"/>
+                <rect x="18" y="8" width="82" height="5" rx="2" fill="#cbd5e1"/>
+                <line x1="22" y1="17" x2="96" y2="17" stroke="#93c5fd" stroke-width="0.7" stroke-dasharray="2,1.5"/>
+                <text x="23" y="25" fill="#ffffff" font-size="4.2" font-weight="700" font-family="Inter, sans-serif" opacity="0.85">Super Premium</text>
+                <circle cx="88" cy="25" r="5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.8"/>
+                <text x="88" y="26.5" text-anchor="middle" fill="#ffffff" font-size="4" font-weight="800" font-family="Inter, sans-serif">110%</text>
+                <text x="59" y="33" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="700" font-family="Inter, sans-serif" opacity="0.9">PremieRpet</text>
+                <text x="59" y="47" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">PremieR</text>
+                <text x="59" y="59" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Gatos</text>
+                <circle cx="86" cy="63" r="7.5" fill="#1e3a5f" stroke="#93c5fd" stroke-width="1"/>
+                <text x="86" y="64.5" text-anchor="middle" fill="#bef264" font-size="4.3" font-weight="700" font-family="Inter, sans-serif">naturais</text>
+                <path d="M22,74 L96,71 L96,104 L22,107 Z" fill="url(#ninaBagGreen)"/>
+                <text x="36" y="84" text-anchor="middle" fill="#ffffff" font-size="4.8" font-weight="800" font-family="Inter, sans-serif">CASTRADOS</text>
+                <text x="36" y="90" text-anchor="middle" fill="#ecfccb" font-size="4.3" font-weight="600" font-family="Inter, sans-serif">Acima de</text>
+                <text x="36" y="95.5" text-anchor="middle" fill="#ffffff" font-size="4.8" font-weight="800" font-family="Inter, sans-serif">12 anos</text>
+                <text x="82" y="82" text-anchor="middle" fill="#ffffff" font-size="4.6" font-weight="800" font-family="Inter, sans-serif">SABOR</text>
+                <text x="82" y="88" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="800" font-family="Inter, sans-serif">FRANGO</text>
+                <g transform="translate(42, 61)">
+                    <polygon points="10,12 12,2 16,10" fill="#b45309"/>
+                    <polygon points="24,10 28,2 30,12" fill="#b45309"/>
+                    <path d="M11,43 C11,26 29,26 29,43 Z" fill="#c2410c"/>
+                    <path d="M15,43 C15,30 25,30 25,43 Z" fill="#ea580c"/>
+                    <ellipse cx="20" cy="16" rx="8.5" ry="7.5" fill="#d97706"/>
+                    <ellipse cx="16.5" cy="15" rx="1.6" ry="1.3" fill="#bef264"/>
+                    <ellipse cx="23.5" cy="15" rx="1.6" ry="1.3" fill="#bef264"/>
+                    <circle cx="16.5" cy="15" r="0.7" fill="#0f172a"/>
+                    <circle cx="23.5" cy="15" r="0.7" fill="#0f172a"/>
+                    <polygon points="19,17.5 21,17.5 20,19" fill="#fda4af"/>
+                </g>
+                <rect x="78" y="96" width="6" height="5" rx="1" fill="#fda4af"/>
+                <rect x="85" y="98" width="6.5" height="5" rx="1" fill="#fecdd3"/>
+                <rect x="82" y="102" width="6" height="4.5" rx="1" fill="#fb7185"/>
+                <text x="64" y="114" text-anchor="middle" fill="#ffffff" font-size="5" font-weight="700" font-family="Inter, sans-serif">AMBIENTES INTERNOS</text>
+                <circle cx="30" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
+                <circle cx="42" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
+                <circle cx="54" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
+                <circle cx="66" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
+                <circle cx="78" cy="122" r="2.5" fill="none" stroke="#93c5fd" stroke-width="0.8"/>
+                <text x="23" y="137" fill="#ffffff" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${weightText}</text>
+                <text x="64" y="136" text-anchor="middle" fill="#a3e635" font-size="4" font-weight="800" font-family="Inter, sans-serif">INGREDIENTES NATURAIS</text>
+                <polygon points="91,130 96,138 86,138" fill="#facc15"/>
+                <text x="91" y="137" text-anchor="middle" fill="#0f172a" font-size="4.8" font-weight="900" font-family="Inter, sans-serif">T</text>
+            </svg>`;
         }
 
-        // ==========================================
-        // CONTROLE DINÂMICO DO FORMULÁRIO
-        // ==========================================
+        function formatAge(birthDate, isApproximate = false) {
+            const now = new Date();
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let months = now.getMonth() - birthDate.getMonth();
+
+            if (now.getDate() < birthDate.getDate()) {
+                months--;
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const yearStr = `${years} ${years === 1 ? 'ano' : 'anos'}`;
+            const monthStr = `${months} ${months === 1 ? 'mês' : 'meses'}`;
+            const prefix = isApproximate ? 'Aprox. ' : '';
+
+            if (isApproximate) {
+                return `${prefix}${yearStr} (desde jan/2015)`;
+            }
+            return `${yearStr} e ${monthStr} (${birthDate.toLocaleDateString('pt-BR')})`;
+        }
+
+        function renderAges() {
+            document.getElementById('spock-age').textContent = formatAge(PET_CONFIG.Spock.birthDate, PET_CONFIG.Spock.isApproximateBirth);
+            document.getElementById('nina-age').textContent = formatAge(PET_CONFIG.Nina.birthDate, PET_CONFIG.Nina.isApproximateBirth);
+        }
+
+        function parsePackageGrams(sizeLabel) {
+            if (!sizeLabel) return 0;
+            const normalized = sizeLabel.toLowerCase().replace(',', '.').trim();
+            if (normalized.endsWith('kg')) {
+                return Math.round(parseFloat(normalized.replace('kg', '')) * 1000);
+            }
+            if (normalized.endsWith('g')) {
+                return Math.round(parseFloat(normalized.replace('g', '')));
+            }
+            return 0;
+        }
+
+        function formatDurationSummary(days) {
+            if (!days || days <= 0) return '--';
+            if (days < 30) return `~${days} ${days === 1 ? 'dia' : 'dias'}`;
+            const months = (days / 30.4375).toFixed(1).replace('.', ',');
+            return `~${days} dias (${months}m)`;
+        }
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.Spock?.dailyGrams > 0) petSettings.Spock.dailyGrams = Number(parsed.Spock.dailyGrams);
+                    if (parsed.Nina?.dailyGrams > 0) petSettings.Nina.dailyGrams = Number(parsed.Nina.dailyGrams);
+                }
+            } catch (e) {
+                console.error('Erro ao carregar configurações:', e);
+            }
+            document.getElementById('spock-daily-grams').value = petSettings.Spock.dailyGrams;
+            document.getElementById('nina-daily-grams').value = petSettings.Nina.dailyGrams;
+        }
+
+        function saveSettings() {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(petSettings));
+        }
+
+        function updateDailyConsumption(pet, value) {
+            const grams = parseInt(value, 10);
+            if (!grams || grams < 10) {
+                showToast('Informe um consumo válido (mínimo 10g/dia).', 'error');
+                document.getElementById(`${pet.toLowerCase()}-daily-grams`).value = petSettings[pet].dailyGrams;
+                return;
+            }
+            petSettings[pet].dailyGrams = grams;
+            saveSettings();
+            updateProfileCards();
+            renderPackageDurationTables();
+            showToast(`Consumo do ${pet} atualizado para ${grams}g/dia.`, 'info');
+        }
+
+        function calculateRealConsumptionForPet(pet) {
+            const petFoods = purchases
+                .filter(p => p.pet === pet && p.category === 'Ração' && parsePackageGrams(p.packageSize) > 0)
+                .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            if (petFoods.length < 2) return null;
+
+            let totalConsumedGrams = 0;
+            let totalDays = 0;
+
+            for (let i = 0; i < petFoods.length - 1; i++) {
+                const current = petFoods[i];
+                const next = petFoods[i + 1];
+                const d1 = new Date(current.date + 'T00:00:00');
+                const d2 = new Date(next.date + 'T00:00:00');
+                const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    totalConsumedGrams += parsePackageGrams(current.packageSize);
+                    totalDays += diffDays;
+                }
+            }
+
+            if (totalDays <= 0 || totalConsumedGrams <= 0) return null;
+            return Math.round(totalConsumedGrams / totalDays);
+        }
+
+        function applyRealConsumption(pet) {
+            const real = calculatedRealGrams[pet];
+            if (!real) return;
+            document.getElementById(`${pet.toLowerCase()}-daily-grams`).value = real;
+            updateDailyConsumption(pet, real);
+        }
+
+        function loadPurchases() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                purchases = data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error('Erro ao carregar dados:', e);
+                purchases = [];
+            }
+            sortPurchases();
+        }
+
+        function savePurchases() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(purchases));
+        }
+
+        function sortPurchases() {
+            purchases.sort((a, b) => {
+                if (b.date !== a.date) {
+                    return b.date.localeCompare(a.date);
+                }
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+        }
+
         function handlePetChange() {
             const selectedPet = document.querySelector('input[name="pet"]:checked').value;
             const config = PET_CONFIG[selectedPet];
             const simparicWrapper = document.getElementById('simparic-radio-wrapper');
             const categorySelector = document.getElementById('category-selector');
 
-            // Mostrar/Ocultar opção Antipulgas dependendo do pet
             if (config.hasSimparic) {
                 simparicWrapper.classList.remove('hidden');
                 categorySelector.classList.remove('grid-cols-1');
@@ -683,14 +764,12 @@
                 simparicWrapper.classList.add('hidden');
                 categorySelector.classList.remove('grid-cols-2');
                 categorySelector.classList.add('grid-cols-1');
-                // Forçar seleção para Ração caso estivesse em Antipulgas
                 document.querySelector('input[name="category"][value="Ração"]').checked = true;
             }
 
-            // Atualizar vitrine visual da embalagem e textos da ração
             document.getElementById('food-brand-label').textContent = config.foodName;
             document.getElementById('food-subline-label').textContent = config.foodSubline;
-            
+
             const flavorBadge = document.getElementById('food-flavor-badge');
             flavorBadge.textContent = config.flavorTag;
             if (selectedPet === 'Spock') {
@@ -702,10 +781,9 @@
             const defaultShowcaseSize = selectedPet === 'Spock' ? '12kg' : '1,5kg';
             document.getElementById('form-bag-showcase').innerHTML = getPremierBagSVG(selectedPet, defaultShowcaseSize, 1, 'w-12 h-16');
 
-            // Renderizar tamanhos de pacote disponíveis com mini-embalagens proporcionais (como na barra das imagens)
             const sizesContainer = document.getElementById('package-sizes-container');
             sizesContainer.className = `grid gap-2.5 pt-1 ${config.packageSizes.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`;
-            
+
             const activeRingClass = selectedPet === 'Spock'
                 ? 'peer-checked:border-rose-600 peer-checked:bg-rose-50/70 peer-checked:ring-2 peer-checked:ring-rose-500/20'
                 : 'peer-checked:border-lime-600 peer-checked:bg-lime-50/70 peer-checked:ring-2 peer-checked:ring-lime-500/20';
@@ -728,7 +806,8 @@
                         <span class="text-xs font-extrabold text-slate-700 ${activeLabelClass}">${displayLabel}</span>
                     </div>
                 </label>
-            `}).join('');
+            `;
+            }).join('');
 
             handleCategoryChange();
         }
@@ -738,11 +817,110 @@
         }
 
         function handleCategoryChange() {
-// ... existing code ... -->
+            const selectedPet = document.querySelector('input[name="pet"]:checked').value;
+            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+            const foodOptions = document.getElementById('food-options-container');
+            const simparicOptions = document.getElementById('simparic-options-container');
+
+            if (selectedCategory === 'Ração') {
+                foodOptions.classList.remove('hidden');
+                simparicOptions.classList.add('hidden');
+            } else if (selectedCategory === 'Antipulgas' && PET_CONFIG[selectedPet].hasSimparic) {
+                foodOptions.classList.add('hidden');
+                simparicOptions.classList.remove('hidden');
+            } else {
+                foodOptions.classList.remove('hidden');
+                simparicOptions.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('purchase-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const pet = document.querySelector('input[name="pet"]:checked').value;
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const date = document.getElementById('purchase-date').value;
+            const priceVal = parseFloat(document.getElementById('purchase-price').value);
+            const price = isNaN(priceVal) ? 0 : priceVal;
+            const notes = document.getElementById('purchase-notes').value.trim();
+
+            if (!date) {
+                showToast('Por favor, selecione a data da compra.', 'error');
+                return;
+            }
+
+            let details = '';
+            let packageSize = null;
+            let durationDays = null;
+
+            if (category === 'Ração') {
+                packageSize = document.querySelector('input[name="packageSize"]:checked').value;
+                details = `${PET_CONFIG[pet].foodName} (${packageSize})`;
+            } else {
+                durationDays = parseInt(document.querySelector('input[name="simparicDuration"]:checked').value, 10);
+                details = `Antipulgas Simparic (${durationDays} dias)`;
+            }
+
+            const newRecord = {
+                id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
+                pet,
+                category,
+                packageSize,
+                durationDays,
+                details,
+                date,
+                price,
+                notes,
+                createdAt: Date.now()
+            };
+
+            purchases.push(newRecord);
+            sortPurchases();
+            savePurchases();
+            renderAll();
+
+            document.getElementById('purchase-price').value = '';
+            document.getElementById('purchase-notes').value = '';
+            showToast(`Compra registrada para ${pet}!`, 'success');
+        });
+
+        function deletePurchase(id) {
+            openConfirmModal(
+                'Excluir Registro',
+                'Deseja realmente remover esta compra do histórico?',
+                () => {
+                    purchases = purchases.filter(item => item.id !== id);
+                    savePurchases();
+                    renderAll();
+                    showToast('Registro removido.', 'info');
+                }
+            );
+        }
+
+        function formatDateBR(dateStr) {
+            if (!dateStr) return '';
+            const [year, month, day] = dateStr.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function updatePetFoodForecastCard(pet) {
+            const prefix = pet.toLowerCase();
+            const isSpock = pet === 'Spock';
+            const petFoods = purchases.filter(p => p.pet === pet && p.category === 'Ração');
+
+            const foodEl = document.getElementById(`${prefix}-last-food`);
+            const badgeEl = document.getElementById(`${prefix}-food-badge`);
+            const forecastEl = document.getElementById(`${prefix}-food-forecast`);
+            const endDateEl = document.getElementById(`${prefix}-food-end-date`);
+            const remainingBadgeEl = document.getElementById(`${prefix}-food-remaining-badge`);
+            const progressEl = document.getElementById(`${prefix}-food-progress`);
             const boxEl = document.getElementById(`${prefix}-food-box`);
             const bagPreviewEl = document.getElementById(`${prefix}-food-bag-preview`);
 
-            // Atualizar cálculo de consumo real
             const realGrams = calculateRealConsumptionForPet(pet);
             calculatedRealGrams[pet] = realGrams;
             const realBox = document.getElementById(`${prefix}-real-consumption-box`);
@@ -772,7 +950,6 @@
             badgeEl.textContent = displayLabel;
             badgeEl.classList.remove('hidden');
 
-            // Previsão de duração do pacote atual
             const packageGrams = parsePackageGrams(last.packageSize);
             const dailyGrams = petSettings[pet].dailyGrams || PET_CONFIG[pet].defaultDailyGrams;
             const totalDurationDays = Math.max(1, Math.round(packageGrams / dailyGrams));
@@ -829,7 +1006,6 @@
                     const scale = PET_CONFIG[pet].packageScales[size] || 1;
                     const bagHtml = getPremierBagSVG(pet, displayLabel, scale, 'w-11 h-14');
 
-                    // Buscar o último preço pago especificamente para esse tamanho de pacote
                     const lastWithPrice = purchases.find(
                         p => p.pet === pet && p.category === 'Ração' && p.packageSize === size && p.price > 0
                     );
@@ -857,10 +1033,8 @@
         }
 
         function updateProfileCards() {
-            // 1. Previsão e Ração Spock
             updatePetFoodForecastCard('Spock');
 
-            // 2. Último Simparic Spock
             const spockSimparics = purchases.filter(p => p.pet === 'Spock' && p.category === 'Antipulgas');
             const simparicLastEl = document.getElementById('spock-last-simparic');
             const simparicStatusEl = document.getElementById('spock-simparic-status');
@@ -870,8 +1044,7 @@
             if (spockSimparics.length > 0) {
                 const last = spockSimparics[0];
                 const duration = last.durationDays || 35;
-                
-                // Calcular data de vencimento
+
                 const [y, m, d] = last.date.split('-').map(Number);
                 const startDate = new Date(y, m - 1, d);
                 const dueDate = new Date(startDate);
@@ -910,7 +1083,6 @@
                 simparicBox.className = 'flex items-start justify-between text-sm bg-slate-50 p-3 rounded-xl border border-transparent';
             }
 
-            // 3. Previsão e Ração Nina
             updatePetFoodForecastCard('Nina');
         }
 
@@ -927,13 +1099,9 @@
             return `há ${diffDays} dias`;
         }
 
-        // ==========================================
-        // FILTROS E RENDERIZAÇÃO DO HISTÓRICO
-        // ==========================================
         function setFilter(type, value) {
             filters[type] = value;
 
-            // Atualizar botões ativos
             if (type === 'pet') {
                 ['Todos', 'Spock', 'Nina'].forEach(p => {
                     const btn = document.getElementById(`filter-pet-${p}`);
@@ -967,7 +1135,6 @@
                 return matchPet && matchCat;
             });
 
-            // Calcular total gasto nos itens filtrados
             const totalSum = filtered.reduce((acc, item) => acc + (item.price || 0), 0);
             totalEl.textContent = formatCurrency(totalSum);
 
@@ -988,10 +1155,10 @@
                 const isSpock = item.pet === 'Spock';
                 const isFood = item.category === 'Ração';
 
-                const petBadgeClass = isSpock 
-                    ? 'bg-spock-100 text-spock-700' 
+                const petBadgeClass = isSpock
+                    ? 'bg-spock-100 text-spock-700'
                     : 'bg-nina-100 text-nina-700';
-                
+
                 const displaySize = item.packageSize ? (PET_CONFIG[item.pet].packageDisplayLabels[item.packageSize] || item.packageSize) : '';
                 const leadingVisual = isFood
                     ? `<div class="shrink-0">${getPremierBagSVG(item.pet, displaySize, 1, 'w-10 h-13')}</div>`
@@ -1020,8 +1187,8 @@
 
                         <div class="flex items-center gap-3 shrink-0">
                             <div class="text-right">
-                                ${item.price > 0 
-                                    ? `<span class="text-sm font-bold text-slate-800 block">${formatCurrency(item.price)}</span>` 
+                                ${item.price > 0
+                                    ? `<span class="text-sm font-bold text-slate-800 block">${formatCurrency(item.price)}</span>`
                                     : `<span class="text-xs text-slate-400 italic block">Sem valor</span>`
                                 }
                             </div>
@@ -1044,9 +1211,6 @@
             }[tag]));
         }
 
-        // ==========================================
-        // BACKUP (EXPORTAR E IMPORTAR JSON)
-        // ==========================================
         function exportBackup() {
             if (purchases.length === 0) {
                 showToast('Não há registros para exportar.', 'info');
@@ -1055,7 +1219,7 @@
             const dataStr = JSON.stringify(purchases, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
-            
+
             const a = document.createElement('a');
             const dateStamp = new Date().toISOString().slice(0, 10);
             a.href = url;
@@ -1085,6 +1249,7 @@
                         `Foram encontrados ${imported.length} registros no arquivo. Isso substituirá os dados atuais. Deseja continuar?`,
                         () => {
                             purchases = imported;
+                            sortPurchases();
                             savePurchases();
                             renderAll();
                             showToast('Backup restaurado com sucesso!', 'success');
@@ -1093,18 +1258,15 @@
                 } catch (err) {
                     showToast('Erro ao ler o arquivo JSON. Verifique se é um backup válido.', 'error');
                 }
-                event.target.value = ''; // Resetar input
+                event.target.value = '';
             };
             reader.readAsText(file);
         }
 
-        // ==========================================
-        // COMPONENTES DE UI (TOAST & MODAL)
-        // ==========================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
+
             const styles = {
                 success: 'bg-slate-800 text-white border-slate-700',
                 info: 'bg-indigo-600 text-white border-indigo-500',
@@ -1155,6 +1317,23 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
+
+        function renderAll() {
+            renderAges();
+            updateProfileCards();
+            renderPackageDurationTables();
+            renderHistory();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('purchase-date').value = todayStr;
+
+            loadSettings();
+            loadPurchases();
+            handlePetChange();
+            renderAll();
+        });
     </script>
 </body>
 </html>
